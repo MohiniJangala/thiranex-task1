@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jangala Mohini | Portfolio</title>
+    <style>
+      :root {
+        font-family: Inter, Arial, Helvetica, sans-serif;
+        color: #17211d;
+        background: #f6f3ee;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background:
+          linear-gradient(135deg, rgba(25, 103, 91, 0.15), transparent 34%),
+          linear-gradient(315deg, rgba(190, 81, 54, 0.12), transparent 30%),
+          #f6f3ee;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 18px 6vw;
+        border-bottom: 1px solid rgba(23, 33, 29, 0.12);
+        background: rgba(246, 243, 238, 0.94);
+        backdrop-filter: blur(16px);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 900;
+      }
+
+      .brand span,
+      .mark {
+        display: grid;
+        place-items: center;
+        border-radius: 8px;
+        font-weight: 900;
+      }
+
+      .brand span {
+        width: 36px;
+        height: 36px;
+        background: #19675b;
+        color: #fff;
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        color: #52625b;
+        font-size: 0.92rem;
+        font-weight: 800;
+      }
+
+      nav a:hover {
+        color: #17211d;
+      }
+
+      section {
+        padding: 72px 6vw;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(280px, 0.9fr) minmax(320px, 1.1fr);
+        gap: clamp(34px, 7vw, 86px);
+        align-items: center;
+        min-height: calc(100vh - 74px);
+      }
+
+      .hero-visual {
+        position: relative;
+        min-height: 520px;
+        overflow: hidden;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #19675b, #2b7d73 48%, #d9b762);
+        box-shadow: 0 28px 80px rgba(23, 33, 29, 0.18);
+      }
+
+      .hero-visual::before {
+        position: absolute;
+        inset: 28px;
+        border: 1px solid rgba(255, 255, 255, 0.36);
+        border-radius: 8px;
+        content: "";
+      }
+
+      .portrait {
+        position: absolute;
+        inset: 86px 52px 108px;
+        display: grid;
+        place-items: center;
+        border-radius: 8px;
+        background:
+          radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.52), transparent 28%),
+          linear-gradient(180deg, #f9e3ca, #bd5946);
+      }
+
+      .portrait span {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: clamp(7rem, 17vw, 12rem);
+        font-weight: 900;
+      }
+
+      .badge {
+        position: absolute;
+        display: inline-flex;
+        max-width: 190px;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.32);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.88);
+        font-size: 0.9rem;
+        font-weight: 900;
+        box-shadow: 0 16px 38px rgba(23, 33, 29, 0.16);
+      }
+
+      .badge.one {
+        top: 64px;
+        right: 28px;
+      }
+
+      .badge.two {
+        bottom: 76px;
+        left: 30px;
+      }
+
+      .badge.three {
+        right: 34px;
+        bottom: 34px;
+      }
+
+      .kicker {
+        margin: 0 0 14px;
+        color: #b84b37;
+        font-size: 0.78rem;
+        font-weight: 900;
+        letter-spacing: 0;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        margin-bottom: 20px;
+        font-size: clamp(3.6rem, 11vw, 8.2rem);
+        line-height: 0.9;
+      }
+
+      h2 {
+        max-width: 850px;
+        margin-bottom: 28px;
+        font-size: clamp(2rem, 5vw, 4.2rem);
+        line-height: 1;
+      }
+
+      h3 {
+        margin-bottom: 12px;
+        font-size: 1.25rem;
+      }
+
+      p,
+      li {
+        color: #405049;
+        line-height: 1.65;
+      }
+
+      ul {
+        margin: 0;
+        padding-left: 20px;
+      }
+
+      .headline {
+        max-width: 780px;
+        font-size: clamp(1.1rem, 2vw, 1.42rem);
+      }
+
+      .actions,
+      .chips,
+      .link-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .actions {
+        margin-top: 28px;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 28px;
+        max-width: 620px;
+      }
+
+      .stats div {
+        padding: 16px;
+        border: 1px solid rgba(23, 33, 29, 0.12);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.68);
+      }
+
+      .stats strong {
+        display: block;
+        color: #19675b;
+        font-size: 1.8rem;
+        line-height: 1;
+      }
+
+      .stats span {
+        display: block;
+        margin-top: 7px;
+        color: #52625b;
+        font-size: 0.86rem;
+        font-weight: 800;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 0 18px;
+        border: 1px solid rgba(23, 33, 29, 0.18);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.68);
+        font-weight: 900;
+      }
+
+      .button.primary {
+        border-color: #19675b;
+        background: #19675b;
+        color: #fff;
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: minmax(240px, 0.75fr) minmax(320px, 1.25fr);
+        gap: clamp(28px, 5vw, 76px);
+        align-items: start;
+      }
+
+      .panel,
+      .project,
+      .timeline-item {
+        border: 1px solid rgba(23, 33, 29, 0.12);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.66);
+        box-shadow: 0 18px 42px rgba(23, 33, 29, 0.08);
+      }
+
+      .panel,
+      .timeline-item {
+        padding: 24px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .grid.three {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .mark {
+        width: 42px;
+        height: 42px;
+        margin-bottom: 22px;
+        background: #e5c66f;
+      }
+
+      .chips span {
+        padding: 7px 10px;
+        border: 1px solid rgba(23, 33, 29, 0.13);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.74);
+        color: #45534c;
+        font-size: 0.86rem;
+        font-weight: 800;
+      }
+
+      .timeline {
+        display: grid;
+        gap: 16px;
+      }
+
+      .timeline-item {
+        display: grid;
+        gap: 8px;
+      }
+
+      .timeline-top {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .timeline-top strong {
+        color: #17211d;
+      }
+
+      .timeline-top span {
+        color: #b84b37;
+        font-weight: 900;
+      }
+
+      .projects {
+        background: #17211d;
+        color: #f6f3ee;
+      }
+
+      .projects .kicker {
+        color: #e5c66f;
+      }
+
+      .projects h2,
+      .projects h3 {
+        color: #f6f3ee;
+      }
+
+      .project-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .project {
+        display: grid;
+        min-height: 360px;
+        padding: 24px;
+        background: #26312c;
+        color: #f6f3ee;
+      }
+
+      .project:hover {
+        transform: translateY(-4px);
+        transition: transform 180ms ease;
+      }
+
+      .project p,
+      .project li {
+        color: #cbd4ce;
+      }
+
+      .project .chips span {
+        border-color: rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.08);
+        color: #f6f3ee;
+      }
+
+      .cert-list {
+        columns: 2;
+        column-gap: 34px;
+      }
+
+      .contact {
+        display: grid;
+        grid-template-columns: minmax(280px, 1fr) auto;
+        gap: 30px;
+        align-items: center;
+        background: #d9b762;
+      }
+
+      .contact h2 {
+        margin-bottom: 14px;
+      }
+
+      footer {
+        padding: 22px 6vw;
+        background: #17211d;
+      }
+
+      footer p {
+        margin: 0;
+        color: #cbd4ce;
+      }
+
+      @media (max-width: 980px) {
+        .hero,
+        .split,
+        .contact {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-visual {
+          min-height: 410px;
+          order: 2;
+        }
+
+        .grid,
+        .grid.three,
+        .project-list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 640px) {
+        header {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        nav {
+          width: 100%;
+          gap: 12px;
+        }
+
+        section {
+          padding: 52px 18px;
+        }
+
+        h1 {
+          font-size: 3.65rem;
+        }
+
+        .hero-visual {
+          min-height: 330px;
+        }
+
+        .portrait {
+          inset: 74px 34px 92px;
+        }
+
+        .badge {
+          font-size: 0.78rem;
+        }
+
+        .grid,
+        .grid.three,
+        .project-list {
+          grid-template-columns: 1fr;
+        }
+
+        .stats {
+          grid-template-columns: 1fr;
+        }
+
+        .cert-list {
+          columns: 1;
+        }
+
+        .button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#top"><span>M</span> Jangala Mohini</a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <div class="hero-visual" aria-label="Portfolio visual">
+          <div class="portrait"><span>M</span></div>
+          <div class="badge one">Python + Java</div>
+          <div class="badge two">React + Node</div>
+          <div class="badge three">AI + Data</div>
+        </div>
+        <div>
+          <p class="kicker">Full-Stack Developer Portfolio</p>
+          <h1>Jangala Mohini</h1>
+          <p class="headline">
+            I design and build responsive web applications, AI-powered tools,
+            and data-driven systems using React, Node.js, Python, MongoDB,
+            and modern development workflows.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#projects">View Projects</a>
+            <a class="button" href="assets/mohini-resume.pdf">Download Resume</a>
+            <a class="button" href="mailto:mohinijangala06@gmail.com">Email Me</a>
+            <a class="button" href="https://github.com/MohiniJangala">GitHub</a>
+          </div>
+          <div class="stats">
+            <div><strong>5+</strong><span>Projects</span></div>
+            <div><strong>111+</strong><span>LeetCode Problems</span></div>
+            <div><strong>9.0</strong><span>CGPA</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <p class="kicker">Portfolio Focus</p>
+        <h2>Building across web, AI, and data.</h2>
+        <div class="grid three">
+          <article class="panel">
+            <div class="mark">01</div>
+            <h3>Full-Stack Web Apps</h3>
+            <p>Responsive interfaces with React and backend APIs using Node.js, Express.js, MongoDB, and MySQL.</p>
+          </article>
+          <article class="panel">
+            <div class="mark">02</div>
+            <h3>AI-Powered Systems</h3>
+            <p>Projects using NLP, translation, speech-to-text, text-to-speech, and recommendation logic.</p>
+          </article>
+          <article class="panel">
+            <div class="mark">03</div>
+            <h3>Data Analytics</h3>
+            <p>Exploratory data analysis, visualization, insights, and Python-based data science workflows.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="split" id="about">
+        <div>
+          <p class="kicker">About Me</p>
+          <h2>Developer focused on practical, useful products.</h2>
+        </div>
+        <div class="panel">
+          <p>
+            I am an Information Technology undergraduate at CBIT, Hyderabad.
+            My work combines full-stack development, AI, data analysis, and
+            problem solving. I enjoy turning ideas into working products with
+            clean interfaces, useful features, and reliable backend logic.
+          </p>
+          <div class="link-row">
+            <a class="button" href="tel:+919949505486">+91 9949505486</a>
+            <a class="button" href="mailto:mohinijangala06@gmail.com">mohinijangala06@gmail.com</a>
+            <a class="button" href="https://www.linkedin.com/in/mohini-jangala-b337a1348">LinkedIn</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="split" id="education">
+        <div>
+          <p class="kicker">Education</p>
+          <h2>Academic foundation in information technology.</h2>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-top">
+              <strong>Bachelor of Engineering (B.E.) in Information Technology</strong>
+              <span>2024 - 2028</span>
+            </div>
+            <p>Chaitanya Bharathi Institute of Technology (CBIT), Hyderabad</p>
+            <div class="chips">
+              <span>CGPA: 9.0/10</span>
+              <span>Hyderabad</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills">
+        <p class="kicker">What I Work With</p>
+        <h2>Skills grouped by the kind of products I build.</h2>
+        <div class="grid">
+          <article class="panel">
+            <div class="mark">PL</div>
+            <h3>Programming</h3>
+            <div class="chips">
+              <span>C</span><span>C++</span><span>Python</span><span>Java</span>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="mark">FE</div>
+            <h3>Frontend</h3>
+            <div class="chips">
+              <span>HTML5</span><span>CSS3</span><span>JavaScript ES6+</span><span>Bootstrap</span><span>React.js</span>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="mark">BE</div>
+            <h3>Backend</h3>
+            <div class="chips">
+              <span>Node.js</span><span>Express.js</span><span>REST APIs</span>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="mark">DB</div>
+            <h3>Databases</h3>
+            <div class="chips">
+              <span>MySQL</span><span>MongoDB</span>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="mark">DS</div>
+            <h3>DSA</h3>
+            <div class="chips">
+              <span>Data Structures</span><span>Algorithms</span><span>DAA</span>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="mark">AI</div>
+            <h3>Data and AI</h3>
+            <div class="chips">
+              <span>Data Analysis</span><span>EDA</span><span>Visualization</span><span>Data Science in Python</span>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="mark">TL</div>
+            <h3>Tools</h3>
+            <div class="chips">
+              <span>Git</span><span>VS Code</span><span>Jupyter Notebook</span><span>Oracle APEX</span>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="mark">IN</div>
+            <h3>Interests</h3>
+            <div class="chips">
+              <span>Artificial Intelligence</span><span>Machine Learning</span><span>Cloud Computing</span><span>Full-Stack Development</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="projects" id="projects">
+        <p class="kicker">Featured Work</p>
+        <h2>Projects presented as real portfolio case studies.</h2>
+        <div class="project-list">
+          <article class="project">
+            <div>
+              <p class="kicker">2026</p>
+              <h3>Multilingual Web-Based Course Comparison, Analysis and Language Translation System</h3>
+              <p>
+                Developed an AI-powered platform for course comparison, analysis,
+                and multilingual content accessibility.
+              </p>
+              <ul>
+                <li>Integrated speech-to-text, translation, and text-to-speech capabilities.</li>
+                <li>Used Whisper AI, Google Translate, gTTS, and Hugging Face Transformers.</li>
+              </ul>
+              <div class="chips">
+                <span>Python</span><span>Flask</span><span>Pandas</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Whisper AI</span><span>gTTS</span>
+              </div>
+            </div>
+          </article>
+          <article class="project">
+            <div>
+              <p class="kicker">2026</p>
+              <h3>Online Examination Platform</h3>
+              <p>
+                Developed a secure online examination system with authentication,
+                exam management, and result processing.
+              </p>
+              <ul>
+                <li>Implemented role-based access control.</li>
+                <li>Built responsive user interfaces using the MERN stack.</li>
+              </ul>
+              <div class="chips">
+                <span>React.js</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>JWT Authentication</span>
+              </div>
+            </div>
+          </article>
+          <article class="project">
+            <div>
+              <p class="kicker">2026</p>
+              <h3>Hybrid Product Recommendation System</h3>
+              <p>
+                Built a hybrid recommendation engine using machine learning and
+                data mining techniques.
+              </p>
+              <ul>
+                <li>Generated personalized product recommendations.</li>
+                <li>Used user preferences and interaction patterns for better suggestions.</li>
+              </ul>
+              <div class="chips">
+                <span>Python</span><span>Pandas</span><span>Scikit-learn</span><span>Data Mining</span>
+              </div>
+            </div>
+          </article>
+          <article class="project">
+            <div>
+              <p class="kicker">2025</p>
+              <h3>YouTube Trending Video Analysis</h3>
+              <p>
+                Conducted exploratory data analysis on YouTube trending datasets
+                and built visualizations to uncover engagement and popularity trends.
+              </p>
+              <div class="chips">
+                <span>Python</span><span>Pandas</span><span>Matplotlib</span><span>Seaborn</span>
+              </div>
+            </div>
+          </article>
+          <article class="project">
+            <div>
+              <p class="kicker">Ongoing</p>
+              <h3>Dynamic Service Prioritization and Routing Engine</h3>
+              <p>
+                Built an intelligent routing system to prioritize and manage service
+                requests based on urgency and contextual data.
+              </p>
+              <ul>
+                <li>Applied NLP techniques to analyze request content.</li>
+                <li>Enhanced automated decision-making for efficient service handling.</li>
+              </ul>
+              <div class="chips">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span><span>ReactJS</span><span>Python</span><span>NLP</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="split" id="achievements">
+        <div>
+          <p class="kicker">Achievements</p>
+          <h2>Coding practice, contests, and leadership.</h2>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item">
+            <h3>LeetCode</h3>
+            <p>Solved 111+ algorithmic problems focusing on data structures and logic building.</p>
+            <a class="button" href="https://leetcode.com/u/EVUZPMyohv/">View Profile</a>
+          </article>
+          <article class="timeline-item">
+            <h3>HackerRank and CodeChef</h3>
+            <p>Practicing programming, SQL challenges, and competitive programming.</p>
+            <div class="link-row">
+              <a class="button" href="https://www.hackerrank.com/profile/mohinijangala06">HackerRank</a>
+              <a class="button" href="https://www.codechef.com/users/mohini_04">CodeChef</a>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <h3>Hackathons and Contest</h3>
+            <p>Participated in COSC and HICON college-level hackathons. Secured Overall Rank 2 in CodeQuest #27 organized by Naukri Campus.</p>
+          </article>
+          <article class="timeline-item">
+            <h3>V-MEDHA Club</h3>
+            <p>Executive Board Member with experience in club organizing and management.</p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <p class="kicker">Certifications</p>
+        <h2>Learning through programs, workshops, and simulations.</h2>
+        <div class="panel">
+          <ul class="cert-list">
+            <li>NPTEL - Data Science for Engineers</li>
+            <li>IBM SkillsBuild and AWS India Tech Alliance - Generative AI Workshop</li>
+            <li>JP Morgan Chase & Co. - Software Engineering Job Simulation (Forage)</li>
+            <li>Cisco Networking Academy - Data Science Essentials with Python</li>
+            <li>ExcelR - Foundation of Programming with Python (Proctored Exam)</li>
+            <li>Oracle Certified Foundation Associate - Oracle</li>
+            <li>Deloitte - Cyber Job Simulation</li>
+            <li>NoviTech - Data Transformation using Power Query</li>
+            <li>MongoDB Python Developer Certification</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <p class="kicker">Soft Skills</p>
+        <h2>Collaboration, leadership, and communication.</h2>
+        <div class="grid">
+          <article class="panel"><h3>Communication</h3><p>Strong communication and interpersonal skills.</p></article>
+          <article class="panel"><h3>Problem Solving</h3><p>Analytical thinking in problem-solving.</p></article>
+          <article class="panel"><h3>Teamwork</h3><p>Team collaboration and leadership mindset.</p></article>
+          <article class="panel"><h3>Organization</h3><p>Club organizing and managing experience.</p></article>
+        </div>
+      </section>
+
+      <section class="contact" id="contact">
+        <div>
+          <p class="kicker">Contact</p>
+          <h2>Let's build something useful.</h2>
+          <p>Open to internships, technical projects, hackathons, and collaborative development opportunities.</p>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="mailto:mohinijangala06@gmail.com">mohinijangala06@gmail.com</a>
+          <a class="button" href="tel:+919949505486">Call</a>
+          <a class="button" href="assets/mohini-resume.pdf">Resume</a>
+          <a class="button" href="https://github.com/MohiniJangala">GitHub</a>
+          <a class="button" href="https://www.linkedin.com/in/mohini-jangala-b337a1348">LinkedIn</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Portfolio prepared from Jangala Mohini's resume.</p>
+    </footer>
+  </body>
+</html>
